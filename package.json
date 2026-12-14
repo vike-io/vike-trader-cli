@@ -1,0 +1,10 @@
+{
+  "name": "@vike-io/trader-cli",
+  "version": "0.0.2",
+  "description": "Vike Trader CLI: backtests, the research cloud and trading from your terminal (command: vike-trader). Placeholder: the first release is coming.",
+  "homepage": "https://vike.io",
+  "repository": { "type": "git", "url": "git+https://github.com/vike-io/vike-trader-cli.git" },
+  "license": "FSL-1.1-ALv2",
+  "keywords": ["vike", "trading", "backtest", "cli"],
+  "files": ["README.md"]
+}
