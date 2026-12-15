@@ -19,6 +19,15 @@ jobs:
         with:
           node-version: 24   # npm >= 11.5.1 publishes by OIDC (trusted publishing), no token
           registry-url: https://registry.npmjs.org
+      # Offline: the platform map, the checksum check and the refusal paths.
+      - name: Test
+        run: npm test
+      # Online: the pinned mirror release lists both platforms' programs, and on this Linux runner the launcher
+      # downloads, verifies and runs the real one. A package pointing at a release a first run refuses never ships.
+      - name: The pinned release installs and runs
+        run: |
+          npm run check-release
+          node bin/vike-trader.js --version
       # npmjs.com trusts this repo's release.yml (Trusted Publisher, set 2026-12-14): no NPM_TOKEN
       - name: Publish to npm
         run: npm --version && npm publish --access public
