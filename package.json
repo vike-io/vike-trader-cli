@@ -1,20 +1,20 @@
 {
   "name": "@vike-io/trader-cli",
-  "version": "0.1.107",
-  "description": "Vike Trader CLI: backtests, the research cloud and trading from your terminal (commands: vike-trader, vike-relay).",
+  "version": "0.1.109",
+  "description": "Vike Trader CLI: backtests, the research cloud and trading from your terminal (commands: vike-trader, vike-cloud-tunnel).",
   "homepage": "https://vike.io",
   "repository": { "type": "git", "url": "git+https://github.com/vike-io/vike-trader-cli.git" },
   "license": "FSL-1.1-ALv2",
   "keywords": ["vike", "trading", "backtest", "cli"],
   "bin": {
     "vike-trader": "bin/vike-trader.js",
-    "vike-relay": "bin/vike-relay.js"
+    "vike-cloud-tunnel": "bin/vike-cloud-tunnel.js"
   },
   "scripts": {
     "postinstall": "node install.js",
     "test": "node test.js"
   },
-  "os": ["linux"],
+  "os": ["linux", "win32"],
   "cpu": ["x64"],
   "engines": { "node": ">=18" },
   "files": ["bin/", "install.js", "run.js", "README.md"]

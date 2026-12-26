@@ -1,5 +1,5 @@
 'use strict';
-// Downloads `vike-trader` and `vike-relay` from the vike-trader release of THIS package's version
+// Downloads `vike-trader` and `vike-cloud-tunnel` from the vike-trader release of THIS package's version
 // (github.com/vike-io/vike-trader, tag v<version>) into vendor/, and refuses any file whose sha256
 // is not the one that release's SHA256SUMS names. Runs at `npm install` (postinstall) and again on
 // first use when the install ran with --ignore-scripts.
@@ -11,7 +11,8 @@ const { version } = require('./package.json');
 const BASE = `https://github.com/vike-io/vike-trader/releases/download/v${version}`;
 const EXE = process.platform === 'win32' ? '.exe' : '';
 const DIR = path.join(__dirname, 'vendor');
-const PROGRAMS = ['vike-trader', 'vike-relay'];
+// vike-trader starts the tunnel from its own folder, by this name (vike_client::attach::cloud_tunnel).
+const PROGRAMS = ['vike-trader', 'vike-cloud-tunnel'];
 
 const fileOf = (program) => path.join(DIR, program + EXE);
 
